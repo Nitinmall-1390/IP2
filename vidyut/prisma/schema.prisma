@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model SensorReading {
+  id          Int      @id @default(autoincrement())
+  attention   Int
+  blinkRate   Int
+  alertLevel  String
+  sensorRaw   Int
+  wifiRSSI    Int
+  uptime      Int
+  freeHeap    Int
+  createdAt   DateTime @default(now())
+}
+
+model AlertLog {
+  id          Int      @id @default(autoincrement())
+  alertType   String
+  message     String
+  duration    Int
+  resolved    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model DeviceConfig {
+  id                   Int      @id @default(1)
+  distractionThreshold Int      @default(5000)
+  criticalThreshold    Int      @default(10000)
+  calibrationBaseline  Int      @default(18)
+  buzzerMuted          Boolean  @default(false)
+  ledEnabled           Boolean  @default(true)
+  updatedAt            DateTime @updatedAt
+}
